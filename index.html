@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تيتان جيم | موسوعة التمارين الشاملة وبناء الجداول</title>
+  <meta name="description" content="موسوعة الجيم الشاملة لكل التمارين الرياضية بجميع أنواعها وأشكالها: صدر، ظهر، أكتاف، ذراعين، أرجل، بطن، كارديو، مع مصمم جداول تمرين وحاسبة سعرات وأقصى وزن." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar (GSAP ScrollTrigger) -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- Ambient Grid & Glows -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-ambient__grid"></div>
+    <div class="bg-ambient__glow bg-ambient__glow--one"></div>
+    <div class="bg-ambient__glow bg-ambient__glow--two"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M4 13H9V23H4V13ZM27 13H32V23H27V13ZM9 16H27V20H9V16ZM1 15H4V21H1V15ZM32 15H35V21H32V15Z" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <strong>تيتان جيم</strong>
+          <small>TITAN LABS</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#anatomy" class="nav-link">خريطة العضلات</a>
+        <a href="#library" class="nav-link">موسوعة التمارين</a>
+        <a href="#planner" class="nav-link">جدولي الشخصي <span class="badge-count" id="navPlanCount">0</span></a>
+        <a href="#techniques" class="nav-link">أساليب التمرين</a>
+        <a href="#calculators" class="nav-link">الحاسبات</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn--ghost btn--sm" id="quickRandomBtn" type="button" title="اختيار تمرين عشوائي">
+          <span>تمرين عشوائي</span>
+        </button>
+        <a href="#library" class="btn btn--primary btn--sm">استكشف التمارين</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#anatomy" class="mobile-nav__link">خريطة العضلات</a>
+      <a href="#library" class="mobile-nav__link">موسوعة التمارين</a>
+      <a href="#planner" class="mobile-nav__link">جدولي الشخصي</a>
+      <a href="#techniques" class="mobile-nav__link">أساليب التمرين</a>
+      <a href="#calculators" class="mobile-nav__link">الحاسبات الذكية</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill js-hero-reveal">
+            <span class="pulse-dot"></span>
+            <span>دليلك الكامل للحديد واللياقة • كل العضلات والأدوات</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-wrap"><span class="js-hero-line">موسوعة الجيم</span></span>
+            <span class="line-wrap"><span class="js-hero-line text-accent">كل التمارين</span></span>
+            <span class="line-wrap"><span class="js-hero-line">في مكان واحد</span></span>
+          </h1>
+
+          <p class="hero-subtitle js-hero-reveal">
+            من تمارين البار والدمبل الأساسية لحد الكيبل والأجهزة والكاليستنكس والكارديو.
+            اعرف الأداء الصحيح، العضلات المستهدفة، الأخطاء الشائعة، وابني جدولك الأسبوعي في دقائق.
+          </p>
+
+          <div class="hero-cta js-hero-reveal">
+            <a href="#library" class="btn btn--primary btn--lg js-magnetic">
+              <span>ابدأ تصفح التمارين</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            </a>
+            <a href="#planner" class="btn btn--outline btn--lg js-magnetic">
+              <span>صمم جدولك الأسبوعي</span>
+            </a>
+          </div>
+
+          <div class="hero-stats js-hero-reveal">
+            <div class="stat-box">
+              <strong class="stat-num" data-count="96" data-suffix="+">0</strong>
+              <span>تمرين مشروح بالتفصيل</span>
+            </div>
+            <div class="stat-box">
+              <strong class="stat-num" data-count="12">0</strong>
+              <span>مجموعة عضلية</span>
+            </div>
+            <div class="stat-box">
+              <strong class="stat-num" data-count="6">0</strong>
+              <span>أدوات ومعدات تدريب</span>
+            </div>
+            <div class="stat-box">
+              <strong class="stat-num" data-count="4">0</strong>
+              <span>جداول احترافية جاهزة</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual Showcase -->
+        <div class="hero-visual js-hero-visual">
+          <div class="hero-card hero-card--main">
+            <div class="hero-card__header">
+              <span class="tag tag--accent">بيانات التمرين الفوري</span>
+              <span class="en-code">HYPERTROPHY LAB</span>
+            </div>
+
+            <div class="hero-svg-stage" id="heroParallaxCard">
+              <!-- Dynamic Dumbbell / Muscle Pulse Emblem -->
+              <svg class="hero-emblem" viewBox="0 0 320 260" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="voltGrad" x1="0" y1="0" x2="320" y2="260" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#CCFF00"/>
+                    <stop offset="100%" stop-color="#00E5A3"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="160" cy="130" r="95" stroke="url(#voltGrad)" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6" class="spin-slow"/>
+                <circle cx="160" cy="130" r="68" stroke="#CCFF00" stroke-opacity="0.38" stroke-width="1.5"/>
+                <!-- Stylized Barbell Icon -->
+                <rect x="70" y="123" width="180" height="14" rx="7" fill="#E9EEF5"/>
+                <rect x="48" y="84" width="22" height="92" rx="6" fill="url(#voltGrad)"/>
+                <rect x="250" y="84" width="22" height="92" rx="6" fill="url(#voltGrad)"/>
+                <rect x="26" y="98" width="16" height="64" rx="5" fill="#94A3B8"/>
+                <rect x="278" y="98" width="16" height="64" rx="5" fill="#94A3B8"/>
+                <rect x="74" y="102" width="12" height="56" rx="4" fill="#1E242E" stroke="#CCFF00" stroke-width="2"/>
+                <rect x="234" y="102" width="12" height="56" rx="4" fill="#1E242E" stroke="#CCFF00" stroke-width="2"/>
+              </svg>
+              <div class="hero-floating-badge hero-floating-badge--top">
+                <small>التركيز الأقصى</small>
+                <strong>Time Under Tension</strong>
+              </div>
+              <div class="hero-floating-badge hero-floating-badge--bottom">
+                <small>أداء نظيف</small>
+                <strong>Progressive Overload</strong>
+              </div>
+            </div>
+
+            <div class="hero-mini-muscles">
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="chest">الصدر</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="back">الظهر</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="shoulders">الأكتاف</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="quads">الأرجل</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="biceps">البايسبس</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="triceps">الترايسبس</button>
+              <button type="button" class="mini-chip js-quick-muscle" data-muscle="abs">البطن</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Marquee Strip -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>CHEST • الصدر</span>
+          <span>BACK • الظهر</span>
+          <span>SHOULDERS • الأكتاف</span>
+          <span>BICEPS • البايسبس</span>
+          <span>TRICEPS • الترايسبس</span>
+          <span>QUADS • أماميات الرجل</span>
+          <span>HAMSTRINGS • خلفيات الرجل</span>
+          <span>GLUTES • الألوية</span>
+          <span>CALVES • السمانة</span>
+          <span>ABS &amp; CORE • البطن</span>
+          <span>CALISTHENICS • وزن الجسم</span>
+          <span>CARDIO &amp; HIIT • الكارديو</span>
+          <span>CHEST • الصدر</span>
+          <span>BACK • الظهر</span>
+          <span>SHOULDERS • الأكتاف</span>
+          <span>BICEPS • البايسبس</span>
+          <span>TRICEPS • الترايسبس</span>
+          <span>QUADS • أماميات الرجل</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Muscle Anatomy Selector -->
+    <section class="section anatomy-section" id="anatomy">
+      <div class="container">
+        <div class="section-head js-scroll-reveal">
+          <div>
+            <span class="eyebrow">01 / التشريح التفاعلي</span>
+            <h2>اختار العضلة من الخريطة أو القائمة</h2>
+          </div>
+          <p class="section-desc">اضغط على أي مجموعة عضلية سواء من الواجهة الأمامية أو الخلفية ليتم تصفية التمارين الخاصة بها مباشرة.</p>
+        </div>
+
+        <div class="anatomy-layout">
+          <!-- Interactive SVG Body Diagrams -->
+          <div class="anatomy-diagrams js-scroll-reveal">
+            <div class="body-card">
+              <div class="body-card__title">الواجهة الأمامية (Front)</div>
+              <svg class="body-svg" viewBox="0 0 220 390" fill="none" role="img" aria-label="تشريح العضلات الأمامية">
+                <!-- Head & Neck Silhouette -->
+                <circle cx="110" cy="34" r="18" class="body-base"/>
+                <rect x="100" y="50" width="20" height="16" rx="6" class="body-base"/>
+                <!-- Shoulders (Front) -->
+                <path d="M72 70 C54 72 44 88 46 106 L64 108 L76 84 Z" class="muscle-zone" data-muscle="shoulders" tabindex="0"><title>الأكتاف - Shoulders</title></path>
+                <path d="M148 70 C166 72 176 88 174 106 L156 108 L144 84 Z" class="muscle-zone" data-muscle="shoulders" tabindex="0"><title>الأكتاف - Shoulders</title></path>
+                <!-- Chest -->
+                <path d="M76 74 L108 76 L108 118 C92 122 76 116 70 102 Z" class="muscle-zone" data-muscle="chest" tabindex="0"><title>الصدر - Chest</title></path>
+                <path d="M144 74 L112 76 L112 118 C128 122 144 116 150 102 Z" class="muscle-zone" data-muscle="chest" tabindex="0"><title>الصدر - Chest</title></path>
+                <!-- Biceps -->
+                <path d="M46 110 L64 110 L62 152 L44 150 Z" class="muscle-zone" data-muscle="biceps" tabindex="0"><title>البايسبس - Biceps</title></path>
+                <path d="M156 110 L174 110 L176 150 L158 152 Z" class="muscle-zone" data-muscle="biceps" tabindex="0"><title>البايسبس - Biceps</title></path>
+                <!-- Forearms -->
+                <path d="M43 155 L61 155 L55 204 L36 200 Z" class="muscle-zone" data-muscle="forearms" tabindex="0"><title>الساعد - Forearms</title></path>
+                <path d="M159 155 L177 155 L184 200 L165 204 Z" class="muscle-zone" data-muscle="forearms" tabindex="0"><title>الساعد - Forearms</title></path>
+                <!-- Abs & Core -->
+                <path d="M84 123 H136 L132 195 H88 Z" class="muscle-zone" data-muscle="abs" tabindex="0"><title>البطن والكور - Abs</title></path>
+                <!-- Quads -->
+                <path d="M74 205 L106 205 L103 295 L76 292 Z" class="muscle-zone" data-muscle="quads" tabindex="0"><title>أماميات الرجل - Quads</title></path>
+                <path d="M114 205 L146 205 L144 292 L117 295 Z" class="muscle-zone" data-muscle="quads" tabindex="0"><title>أماميات الرجل - Quads</title></path>
+                <!-- Calves (Front view) -->
+                <path d="M78 304 L101 304 L98 366 L80 366 Z" class="muscle-zone" data-muscle="calves" tabindex="0"><title>السمانة - Calves</title></path>
+                <path d="M119 304 L142 304 L140 366 L122 366 Z" class="muscle-zone" data-muscle="calves" tabindex="0"><title>السمانة - Calves</title></path>
+              </svg>
+            </div>
+
+            <div class="body-card">
+              <div class="body-card__title">الواجهة الخلفية (Back)</div>
+              <svg class="body-svg" viewBox="0 0 220 390" fill="none" role="img" aria-label="تشريح العضلات الخلفية">
+                <circle cx="110" cy="34" r="18" class="body-base"/>
+                <rect x="100" y="50" width="20" height="16" rx="6" class="body-base"/>
+                <!-- Rear Delts / Shoulders -->
+                <path d="M72 70 C54 72 44 88 46 106 L64 108 L76 84 Z" class="muscle-zone" data-muscle="shoulders" tabindex="0"><title>الأكتاف الخلفية - Rear Delts</title></path>
+                <path d="M148 70 C166 72 176 88 174 106 L156 108 L144 84 Z" class="muscle-zone" data-muscle="shoulders" tabindex="0"><title>الأكتاف الخلفية - Rear Delts</title></path>
+                <!-- Back / Lats / Traps -->
+                <path d="M76 70 L110 62 L144 70 L150 118 L132 178 L88 178 L70 118 Z" class="muscle-zone" data-muscle="back" tabindex="0"><title>الظهر والمجنص - Back</title></path>
+                <!-- Triceps -->
+                <path d="M46 110 L64 110 L62 152 L44 150 Z" class="muscle-zone" data-muscle="triceps" tabindex="0"><title>الترايسبس - Triceps</title></path>
+                <path d="M156 110 L174 110 L176 150 L158 152 Z" class="muscle-zone" data-muscle="triceps" tabindex="0"><title>الترايسبس - Triceps</title></path>
+                <!-- Forearms -->
+                <path d="M43 155 L61 155 L55 204 L36 200 Z" class="muscle-zone" data-muscle="forearms" tabindex="0"><title>الساعد - Forearms</title></path>
+                <path d="M159 155 L177 155 L184 200 L165 204 Z" class="muscle-zone" data-muscle="forearms" tabindex="0"><title>الساعد - Forearms</title></path>
+                <!-- Glutes -->
+                <path d="M74 182 H146 L148 225 C128 232 112 225 110 216 C108 225 92 232 72 225 Z" class="muscle-zone" data-muscle="glutes" tabindex="0"><title>الألوية - Glutes</title></path>
+                <!-- Hamstrings -->
+                <path d="M74 228 L106 228 L103 296 L77 296 Z" class="muscle-zone" data-muscle="hamstrings" tabindex="0"><title>خلفيات الرجل - Hamstrings</title></path>
+                <path d="M114 228 L146 228 L143 296 L117 296 Z" class="muscle-zone" data-muscle="hamstrings" tabindex="0"><title>خلفيات الرجل - Hamstrings</title></path>
+                <!-- Calves -->
+                <path d="M77 304 L103 304 L99 366 L80 366 Z" class="muscle-zone" data-muscle="calves" tabindex="0"><title>السمانة - Calves</title></path>
+                <path d="M117 304 L143 304 L140 366 L121 366 Z" class="muscle-zone" data-muscle="calves" tabindex="0"><title>السمانة - Calves</title></path>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Muscle Summary & Quick Cards -->
+          <div class="anatomy-cards js-scroll-stagger" id="muscleCardsGrid">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Exercise Library Section -->
+    <section class="section library-section" id="library">
+      <div class="container">
+        <div class="section-head js-scroll-reveal">
+          <div>
+            <span class="eyebrow">02 / موسوعة التمارين الشاملة</span>
+            <h2>كل التمارين بجميع أنواعها وأدواتها</h2>
+          </div>
+          <div class="results-badge">
+            <span>المعروض حالياً:</span>
+            <strong id="resultsCounter">0 تمرين</strong>
+          </div>
+        </div>
+
+        <!-- Multi-Dimensional Filters -->
+        <div class="filter-panel js-scroll-reveal">
+          <div class="search-row">
+            <div class="search-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="search" id="searchInput" placeholder="ابحث باسم التمرين بالعربي أو الإنجليزي (مثلاً: بنش برس، Squat، عقلة، باي)..." autocomplete="off" />
+            </div>
+
+            <div class="select-group">
+              <select id="equipmentFilter" aria-label="تصفية حسب الأداة">
+                <option value="all">كل الأدوات</option>
+                <option value="barbell">بار (Barbell)</option>
+                <option value="dumbbell">دمبل (Dumbbell)</option>
+                <option value="cable">كيبل (Cable)</option>
+                <option value="machine">أجهزة (Machine)</option>
+                <option value="bodyweight">وزن الجسم (Bodyweight)</option>
+                <option value="kettlebell">كيتل بيل ومعدات لياقة</option>
+              </select>
+
+              <select id="categoryFilter" aria-label="تصفية حسب نوع التمرين">
+                <option value="all">كل الأنواع</option>
+                <option value="compound">مركبة (Compound)</option>
+                <option value="isolation">عزل (Isolation)</option>
+                <option value="calisthenics">كاليستنكس (Calisthenics)</option>
+                <option value="cardio">كارديو ولياقة (Cardio/HIIT)</option>
+              </select>
+
+              <select id="difficultyFilter" aria-label="تصفية حسب المستوى">
+                <option value="all">كل المستويات</option>
+                <option value="beginner">مبتدئ</option>
+                <option value="intermediate">متوسط</option>
+                <option value="advanced">متقدم</option>
+              </select>
+
+              <button type="button" class="btn btn--ghost btn--sm" id="resetFiltersBtn">إعادة ضبط</button>
+            </div>
+          </div>
+
+          <!-- Muscle Filter Tabs -->
+          <div class="muscle-tabs" id="muscleTabs" role="tablist" aria-label="تصفية حسب العضلة">
+            <button class="muscle-tab is-active" data-muscle="all" type="button">الكل</button>
+            <button class="muscle-tab" data-muscle="chest" type="button">الصدر</button>
+            <button class="muscle-tab" data-muscle="back" type="button">الظهر</button>
+            <button class="muscle-tab" data-muscle="shoulders" type="button">الأكتاف</button>
+            <button class="muscle-tab" data-muscle="biceps" type="button">البايسبس</button>
+            <button class="muscle-tab" data-muscle="triceps" type="button">الترايسبس</button>
+            <button class="muscle-tab" data-muscle="forearms" type="button">الساعد</button>
+            <button class="muscle-tab" data-muscle="quads" type="button">أماميات الرجل</button>
+            <button class="muscle-tab" data-muscle="hamstrings" type="button">خلفيات الرجل</button>
+            <button class="muscle-tab" data-muscle="glutes" type="button">الألوية</button>
+            <button class="muscle-tab" data-muscle="calves" type="button">السمانة</button>
+            <button class="muscle-tab" data-muscle="abs" type="button">البطن والكور</button>
+            <button class="muscle-tab" data-muscle="cardio" type="button">كارديو وتحمل</button>
+          </div>
+        </div>
+
+        <!-- Exercise Cards Grid -->
+        <div class="exercise-grid" id="exerciseGrid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>لا توجد تمارين مطابقة للبحث الحالي</h3>
+          <p>جرب إزالة بعض الفلاتر أو البحث بكلمة أخرى بالعربية أو الإنجليزية.</p>
+          <button type="button" class="btn btn--primary" id="emptyResetBtn">عرض كل التمارين</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workout Builder / Weekly Split Planner -->
+    <section class="section planner-section" id="planner">
+      <div class="container">
+        <div class="section-head js-scroll-reveal">
+          <div>
+            <span class="eyebrow">03 / مصمم جدولك التدريبي</span>
+            <h2>ابنِ جدول التمرين الخاص بك أو استخدم نظام جاهز</h2>
+          </div>
+          <div class="planner-preset-buttons">
+            <button type="button" class="btn btn--outline btn--sm js-load-preset" data-preset="ppl">Push / Pull / Legs</button>
+            <button type="button" class="btn btn--outline btn--sm js-load-preset" data-preset="upperLower">Upper / Lower</button>
+            <button type="button" class="btn btn--outline btn--sm js-load-preset" data-preset="broSplit">Pro Split (5 أيام)</button>
+            <button type="button" class="btn btn--outline btn--sm js-load-preset" data-preset="fullBody">Full Body (3 أيام)</button>
+          </div>
+        </div>
+
+        <div class="planner-shell js-scroll-reveal">
+          <div class="planner-days" id="plannerDayTabs" role="tablist">
+            <button type="button" class="day-tab is-active" data-day="sat">السبت</button>
+            <button type="button" class="day-tab" data-day="sun">الأحد</button>
+            <button type="button" class="day-tab" data-day="mon">الاثنين</button>
+            <button type="button" class="day-tab" data-day="tue">الثلاثاء</button>
+            <button type="button" class="day-tab" data-day="wed">الأربعاء</button>
+            <button type="button" class="day-tab" data-day="thu">الخميس</button>
+            <button type="button" class="day-tab" data-day="fri">الجمعة (راحة/كارديو)</button>
+          </div>
+
+          <div class="planner-toolbar">
+            <div class="planner-day-meta">
+              <h3 id="activeDayTitle">تمارين يوم السبت</h3>
+              <span id="activeDayStats">0 تمارين • ~0 دقيقة</span>
+            </div>
+            <div class="planner-actions">
+              <button type="button" class="btn btn--ghost btn--sm" id="clearDayBtn">مسح اليوم</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="clearAllPlanBtn">مسح الجدول بالكامل</button>
+              <button type="button" class="btn btn--primary btn--sm" id="printPlanBtn">طباعة / حفظ PDF</button>
+            </div>
+          </div>
+
+          <div class="planner-list" id="plannerList">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Training Styles & Techniques Showcase -->
+    <section class="section techniques-section" id="techniques">
+      <div class="container">
+        <div class="section-head js-scroll-reveal">
+          <div>
+            <span class="eyebrow">04 / أنظمة وأساليب التمرين</span>
+            <h2>إزاي تتمرن بذكاء وتكسر ثبات المستوى؟</h2>
+          </div>
+          <p class="section-desc">أشهر طرق شدة التدريب المستخدمة في كمال الأجسام والقوة البدنية، اختار الأسلوب المناسب لهدفك.</p>
+        </div>
+
+        <div class="techniques-grid js-scroll-stagger">
+          <article class="tech-card">
+            <span class="tech-card__num">01</span>
+            <h3>الزيادة التدريجية (Progressive Overload)</h3>
+            <p>القاعدة الذهبية للنمو العضلي: زود الوزن تدريجياً، أو زود العداد، أو قلل وقت الراحة، أو حسّن مدى الحركة أسبوعياً.</p>
+            <span class="tech-tag">الأساس لكل الأهداف</span>
+          </article>
+
+          <article class="tech-card">
+            <span class="tech-card__num">02</span>
+            <h3>السوبر سيت (Superset)</h3>
+            <p>أداء تمرينين ورا بعض مباشرة بدون راحة (مثلاً بايسبس + ترايسبس، أو تمرين مركب + عزل لنفس العضلة) لزيادة الضخ الدموي وتوفير الوقت.</p>
+            <span class="tech-tag">تضخيم وحرق سعرات</span>
+          </article>
+
+          <article class="tech-card">
+            <span class="tech-card__num">03</span>
+            <h3>الدروب سيت (Drop Set)</h3>
+            <p>توصل للفشل العضلي بوزن، وتقلل الوزن فوراً 20-30% وتكمل عداد إضافية. ممتاز في آخر مجموعة لتمارين العزل والأجهزة والكيبل.</p>
+            <span class="tech-tag">شدة عالية</span>
+          </article>
+
+          <article class="tech-card">
+            <span class="tech-card__num">04</span>
+            <h3>الوقت تحت الشد (Time Under Tension)</h3>
+            <p>التحكم في النزول البطيء (3-4 ثواني للعدّة السلبية) مع ثبات لحظي في أقصى انقباض، لزيادة التمزق العضلي الدقيق بدون مفاصل مرهقة.</p>
+            <span class="tech-tag">تحكم وعزل عميق</span>
+          </article>
+
+          <article class="tech-card">
+            <span class="tech-card__num">05</span>
+            <h3>التدريب الهرمي (Pyramid Training)</h3>
+            <p>تبدأ بأوزان خفيفة وعدات عالية (15-12) وتزيد الوزن تدريجياً مع تقليل العداد (10-8-6) للجمع بين التسخين والتضخيم والقوة.</p>
+            <span class="tech-tag">قوة وحجم</span>
+          </article>
+
+          <article class="tech-card">
+            <span class="tech-card__num">06</span>
+            <h3>التدريب المتقطع عالي الشدة (HIIT)</h3>
+            <p>فترات جهد أقصى 20-30 ثانية يتبعها راحة أو جهد خفيف 40-60 ثانية، مثالي لرفع اللياقة القلبية وحرق الدهون مع الحفاظ على العضلات.</p>
+            <span class="tech-tag">لياقة وتنشيف</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Fitness Calculators -->
+    <section class="section calc-section" id="calculators">
+      <div class="container">
+        <div class="section-head js-scroll-reveal">
+          <div>
+            <span class="eyebrow">05 / حاسبات الأداء والتغذية</span>
+            <h2>احسب أقصى وزن وسعراتك اليومية بدقة</h2>
+          </div>
+          <p class="section-desc">أدوات سريعة تساعدك تحدد أوزانك في التمرين واحتياجك اليومي من السعرات والبروتين.</p>
+        </div>
+
+        <div class="calc-grid">
+          <!-- 1RM Calculator -->
+          <div class="calc-card js-scroll-reveal">
+            <h3>حاسبة أقصى وزن لعدة واحدة (1RM)</h3>
+            <p class="calc-sub">اعرف قوتك القصوى ونسب الأوزان المناسبة للتضخيم والقوة.</p>
+
+            <form id="rmForm" class="calc-form">
+              <div class="field-row">
+                <label class="field">
+                  <span>الوزن المرفوع (كجم)</span>
+                  <input type="number" id="rmWeight" min="1" max="500" value="80" required />
+                </label>
+                <label class="field">
+                  <span>عدد العداد النظيفة</span>
+                  <input type="number" id="rmReps" min="1" max="20" value="8" required />
+                </label>
+              </div>
+              <button type="submit" class="btn btn--primary">احسب الآن</button>
+            </form>
+
+            <div class="rm-results" id="rmResults">
+              <div class="rm-hero">
+                <span>أقصى وزن تقديري (1RM)</span>
+                <strong id="rmOutput">101 كجم</strong>
+              </div>
+              <div class="rm-zones" id="rmZones"></div>
+            </div>
+          </div>
+
+          <!-- Calorie & Macro Calculator -->
+          <div class="calc-card js-scroll-reveal">
+            <h3>حاسبة السعرات والماكروز اليومية</h3>
+            <p class="calc-sub">مبنية على معادلة Mifflin-St Jeor مع توزيع البروتين والكارب والدهون.</p>
+
+            <form id="macroForm" class="calc-form">
+              <div class="field-row">
+                <label class="field">
+                  <span>النوع</span>
+                  <select id="macroGender">
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>العمر</span>
+                  <input type="number" id="macroAge" min="14" max="80" value="24" required />
+                </label>
+                <label class="field">
+                  <span>الوزن (كجم)</span>
+                  <input type="number" id="macroWeight" min="35" max="220" value="78" required />
+                </label>
+                <label class="field">
+                  <span>الطول (سم)</span>
+                  <input type="number" id="macroHeight" min="130" max="220" value="178" required />
+                </label>
+              </div>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>مستوى النشاط</span>
+                  <select id="macroActivity">
+                    <option value="1.2">خامل (بدون تمرين)</option>
+                    <option value="1.375">نشاط خفيف (1-3 أيام/أسبوع)</option>
+                    <option value="1.55" selected>نشاط متوسط (3-5 أيام/أسبوع)</option>
+                    <option value="1.725">نشاط عالي (6-7 أيام/أسبوع)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>الهدف</span>
+                  <select id="macroGoal">
+                    <option value="-450">تنشيف وخسارة دهون</option>
+                    <option value="0">ثبات وصيانة</option>
+                    <option value="350" selected>تضخيم عضلي نظيف</option>
+                  </select>
+                </label>
+              </div>
+              <button type="submit" class="btn btn--primary">احسب احتياجي</button>
+            </form>
+
+            <div class="macro-results" id="macroResults">
+              <div class="macro-calories">
+                <span>السعرات المستهدفة يومياً</span>
+                <strong id="macroCaloriesOut">2,950 سعرة</strong>
+              </div>
+              <div class="macro-bars">
+                <div class="macro-pill">
+                  <span>بروتين</span>
+                  <strong id="macroProteinOut">172 جم</strong>
+                </div>
+                <div class="macro-pill">
+                  <span>كاربوهيدرات</span>
+                  <strong id="macroCarbsOut">395 جم</strong>
+                </div>
+                <div class="macro-pill">
+                  <span>دهون صحية</span>
+                  <strong id="macroFatOut">75 جم</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Exercise Detail Modal -->
+  <div class="modal-backdrop" id="exerciseModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="modalDialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="إغلاق النافذة">✕</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>تيتان جيم • TITAN LABS</strong>
+        <p>موسوعة التمارين الرياضية الشاملة — مبنية بتأثيرات GSAP و ScrollTrigger.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#anatomy">خريطة العضلات</a>
+        <a href="#library">كل التمارين</a>
+        <a href="#planner">الجدول الشخصي</a>
+        <a href="#calculators">الحاسبات</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & ScrollTrigger CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- App Data & Modules -->
+  <script src="data/exercises.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
